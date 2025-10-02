@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#7c3aed"/>
+  <title>Cucas da Dona Vilma</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <meta name="description" content="Peça suas cucas artesanais da Dona Vilma pelo WhatsApp.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="logo">🍞</div>
+      <div class="titles">
+        <h1>Cucas da Dona Vilma</h1>
+        <p class="subtitle">Artesanais, fresquinhas e irresistíveis</p>
+      </div>
+    </div>
+    <button id="installBtn" class="btn ghost" hidden>Instalar app</button>
+  </header>
+
+  <main class="container">
+    <section class="card highlight">
+      <p>Olá, pessoal! ✨ As <strong>cucas artesanais da Dona Vilma</strong> são perfeitas para o café da tarde: feitas com carinho e ingredientes selecionados. Faça seu pedido pelo WhatsApp em poucos cliques.</p>
+    </section>
+
+    <section class="card">
+      <h2>Monte seu pedido</h2>
+
+      <form id="orderForm">
+        <div class="grid two">
+          <label class="field">
+            <span>Sabor</span>
+            <select id="flavor" required></select>
+          </label>
+
+          <label class="field">
+            <span>Tamanho</span>
+            <select id="size" required></select>
+          </label>
+        </div>
+
+        <div class="grid two">
+          <label class="field">
+            <span>Quantidade</span>
+            <input type="number" id="qty" min="1" step="1" value="1" required>
+          </label>
+
+          <label class="field">
+            <span>Observações (opcional)</span>
+            <input type="text" id="notes" placeholder="Ex.: menos açúcar, bem assada...">
+          </label>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="addItem" class="btn">Adicionar ao pedido</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Seu pedido</h2>
+      <ul id="cartList" class="list"></ul>
+      <div class="totals">
+        <div><span>Subtotal</span><strong id="subtotal">R$ 0,00</strong></div>
+        <div class="muted"><span>Valores estimados por peso</span><span id="kgInfo">—</span></div>
+      </div>
+      <div class="actions">
+        <button id="clearCart" class="btn ghost">Limpar</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Dados do cliente</h2>
+      <div class="grid two">
+        <label class="field">
+          <span>Seu nome</span>
+          <input id="customerName" type="text" placeholder="Como gostaria de ser chamado(a)?" required>
+        </label>
+        <label class="field">
+          <span>Retirada ou Entrega</span>
+          <select id="deliveryMode">
+            <option value="Retirada">Retirada</option>
+            <option value="Entrega">Entrega</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="grid two" id="addressGroup" hidden>
+        <label class="field">
+          <span>Endereço (para entrega)</span>
+          <input id="address" type="text" placeholder="Rua, número, bairro">
+        </label>
+        <label class="field">
+          <span>Ponto de referência</span>
+          <input id="reference" type="text" placeholder="Ex.: perto da praça">
+        </label>
+      </div>
+
+      <div class="grid two">
+        <label class="field">
+          <span>Data desejada</span>
+          <input id="dateWanted" type="date">
+        </label>
+        <label class="field">
+          <span>Horário (aprox.)</span>
+          <input id="timeWanted" type="time">
+        </label>
+      </div>
+
+      <label class="check">
+        <input id="lgpd" type="checkbox" required>
+        <span>Concordo em enviar meus dados via WhatsApp para finalizar o pedido.</span>
+      </label>
+
+      <div class="actions">
+        <button id="sendWhatsApp" class="btn primary" disabled>Enviar pedido via WhatsApp</button>
+      </div>
+      <p class="muted small">Preço de referência: <span id="pricePerKg">—</span> por kg | Formas: Pequena ~900g • Grande ~1,8kg</p>
+    </section>
+
+    <section class="card neutral">
+      <h2>Sabores disponíveis</h2>
+      <ul id="flavorList" class="chips"></ul>
+      <p class="muted small">Sugestões de sabores também são bem-vindas! 💡</p>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Feito com ❤️ por Dona Vilma • <button class="link" id="shareBtn">Compartilhar app</button></p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
